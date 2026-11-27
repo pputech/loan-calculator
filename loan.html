@@ -3,23 +3,18 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f3ea;color:#183a32;font:16px system-ui,sans-serif}main{max-width:1300px;margin:auto;padding:clamp(16px,4vw,56px)}header{margin-bottom:30px}h1{font-size:clamp(32px,5vw,60px);letter-spacing:-.055em;margin:8px 0}h2{margin:0 0 20px;font-size:23px}p{line-height:1.65}small{font-size:14px}header small{font-weight:750;letter-spacing:.12em}.grid{display:grid;grid-template-columns:1fr 1.08fr 1fr;border-radius:24px;overflow:hidden;box-shadow:0 12px 40px #15392d16}section{padding:clamp(18px,2.5vw,32px);background:#fffdf8;min-width:0}.result{background:#20594c;color:white}.extra{background:#e9eddb}label{display:block;font-size:15px;font-weight:700;margin:14px 0}input,select{display:block;width:100%;font:inherit;padding:11px;border:1px solid #97ab9f;border-radius:9px;background:white;color:#183a32;margin-top:6px}output{display:block;font-weight:800;font-size:clamp(20px,2.5vw,34px);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.tile{padding:16px;background:#ffffff17;border-radius:12px;margin:10px 0}.accent{background:#deeb92;color:#183a32}footer{font-size:14px;margin-top:18px} [role=status]{color:#9b2d16;font-size:14px}@media(max-width:820px){.grid{grid-template-columns:1fr}}
 body{background:#eff5fc;color:#142e51}.grid{box-shadow:0 12px 40px #173a6e20}section{background:#fff}.result{background:#174782}.extra{background:#e1edfc}.accent{background:#c5e0ff;color:#142e51}input,select{color:#142e51;border-color:#8da9c9}input:focus-visible,select:focus-visible{outline:2px solid #2768b5;outline-offset:2px}
-body { background: #f5f3eb; color: #142d3a; }
-header small { color: #416f68; }
-h1 {
-  font-family: "Noto Serif KR", "Nanum Myeongjo", Batang, serif;
-  text-decoration: underline;
-  text-decoration-color: #c6e7dc;
-  text-decoration-thickness: 0.16em;
-  text-underline-offset: 0.12em;
-  text-decoration-skip-ink: none;
-}
-.grid { border: 1px solid #dce5df; box-shadow: none; }
-section { background: #fffdfa; }
-.result, .extra { background: #edf3ef; color: #142d3a; }
-.tile { background: #fffdfa; border: 1px solid #dce5df; }
-.tile.accent { background: #d7ede5; color: #142d3a; }
-input, select { color: #142d3a; border-color: #cbd9d2; border-radius: 12px; }
-input:focus-visible, select:focus-visible { outline-color: #416f68; }
+body{background:#f5f3eb;color:#142d3a}
+header{margin-bottom:clamp(24px,4vw,48px)}
+header small{color:#416f68}
+h1{font-family:"Noto Serif KR","Nanum Myeongjo",Batang,serif;line-height:1.24;text-decoration:underline #c6e7dc .15em;text-underline-offset:.13em;text-decoration-skip-ink:none}
+.grid{border:1px solid #dce5df;box-shadow:none}
+section{background:#fffdfa}
+.result,.extra{background:#edf3ef;color:#142d3a;border-inline-start:1px solid #dce5df}
+.tile{background:#fffdfa;border:1px solid #dce5df}
+.tile.accent{background:#d7ede5;color:#142d3a}
+input,select{color:#142d3a;border-color:#b7cbc2;border-radius:12px}
+input:focus-visible,select:focus-visible{outline-color:#416f68}
+@media(max-width:820px){.result,.extra{border-inline-start:0;border-top:1px solid #dce5df}}
 </style>
 <main><header><small>HOME LOAN CALCULATOR</small><h1>부동산 대출이자 계산기</h1><p>매달 얼마를 갚아야 할지, 생활비를 줄이면 얼마를 더 감당할 수 있을지 살펴보세요.</p></header>
 <form id="calc"><div class="grid">
