@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>부동산 계산기</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px system-ui, sans-serif; background: #eff5fc; }
+    header { padding: 12px; background: #174782; color: white; }
+    nav { display: flex; gap: 8px; max-width: 680px; margin: auto; }
+    button {
+      flex: 1; padding: 12px 6px; font: inherit; font-weight: bold;
+      border: 1px solid #b5d3f5; border-radius: 8px;
+      background: transparent; color: white; cursor: pointer;
+    }
+    button[aria-pressed="true"] { background: white; color: #174782; }
+    .fallback { display: block; margin: 8px auto 0; text-align: center; color: white; }
+    iframe { display: block; width: 100%; height: calc(100dvh - 98px); border: 0; }
+    iframe[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="계산기 선택">
+      <button type="button" aria-pressed="false" aria-controls="cost"
+        onclick="show('cost')">매매 부대비용</button>
+      <button type="button" aria-pressed="true" aria-controls="loan"
+        onclick="show('loan')">대출이자</button>
+    </nav>
+    <a class="fallback" id="direct" href="./loan.html"
+       target="_blank" rel="noopener">화면이 안 보이면 새 탭에서 열기</a>
+  </header>
+  <iframe id="cost" title="매매 부대비용 계산기"
+    src="https://sue8912.github.io/home-buying-cost-calculator/" hidden></iframe>
+  <iframe id="loan" title="대출이자 계산기" src="./loan.html"></iframe>
+  <script>
+    function show(id) {
+      for (const key of ['cost', 'loan']) {
+        document.getElementById(key).hidden = key !== id;
+        document.querySelector('[aria-controls="' + key + '"]')
+          .setAttribute('aria-pressed', String(key === id));
+      }
+      document.getElementById('direct').href = document.getElementById(id).src;
+    }
+  </script>
+</body>
+</html>
